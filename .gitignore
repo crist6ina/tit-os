@@ -2,3 +2,6 @@
 .DS_Store
 /*.pdf
 DESIGN_BRIEF.md
+sync-pdfs.sh
+.sync-pdfs.log
+Publish PDFs.command
