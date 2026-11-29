@@ -604,7 +604,7 @@
       </div></div>`;
   };
   apps.library = (body) => {
-    body.innerHTML = '<div class="libhead"><div class="chips"><button class="chip on" data-k="all">All</button><button class="chip" data-k="notes">✍️ My notes</button><button class="chip" data-k="guide">📘 Lab guides</button></div></div><div class="libbody"></div>';
+    body.innerHTML = '<div class="libhead"><div class="chips"><button class="chip on" data-k="all">All</button><button class="chip" data-k="notes">✍️ Notes</button><button class="chip" data-k="guide">📘 Lab guides</button></div></div><div class="libbody"></div>';
     const docs = [...D.docs].sort((a, b) => a.lab - b.lab || (a.kind === 'notes' ? -1 : 1));
     const render = (k) => {
       const list = docs.filter((d) => k === 'all' || d.kind === k);

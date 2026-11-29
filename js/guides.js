@@ -81,7 +81,7 @@
     },
 
     2: {
-      intro: `Compression codes are source codes: they shorten the message by giving short codewords to frequent symbols. Everything in this chapter follows one example from start to finish, MISSISSIPPI, the same one solved in the lab guide and in your notes.`,
+      intro: `Compression codes are source codes: they shorten the message by giving short codewords to frequent symbols. Everything in this chapter follows one example from start to finish, MISSISSIPPI, the same one solved in the lab guide and in the notes.`,
       sections: [
         { h: 'Vocabulary', body: `
           <ul><li><b>Encoding</b>: a one-to-one map from source symbols to codewords made of alphabet symbols (binary here, m = 2).</li>
@@ -99,7 +99,7 @@
         { h: 'Step 2 · Huffman', body: `
           <ol><li>Sort by probability, largest first.</li>
           <li>Merge the <b>last two</b> into one reduced message with the sum of their probabilities.</li>
-          <li>Put it back in descending order (below any equal probabilities, as in your ABRACADABRA table). That is column R₁. Repeat until two messages are left.</li>
+          <li>Put it back in descending order (below any equal probabilities, as in the ABRACADABRA table in the notes). That is column R₁. Repeat until two messages are left.</li>
           <li>The last two get 0 (upper) and 1 (lower). Walk back: each time a reduced message splits, the upper part gets its code + 0, the lower part its code + 1.</li></ol>
           <p>Huffman is optimal: no symbol-by-symbol prefix code has a shorter average length.</p>` },
         { h: 'Step 3 · efficiency', body: `

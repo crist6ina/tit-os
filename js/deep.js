@@ -6,7 +6,7 @@
   const D = window.TIT.data;
 
   const step = (n, t, h) => `<div class="dstep"><div class="dstep-h"><span class="dsn">${n}</span><b>${t}</b></div><div class="dstep-b">${h}</div></div>`;
-  const notes = (h) => `<div class="inotes"><span class="tag">📝 in your notes</span>${h}</div>`;
+  const notes = (h) => `<div class="inotes"><span class="tag">📝 in the notes</span>${h}</div>`;
   const why = (h) => `<div class="why"><span class="tag">💡 why</span>${h}</div>`;
   const trap = (h) => `<div class="trap"><span class="tag">⚠ careful</span>${h}</div>`;
   const calc = (...l) => `<div class="calc">${l.map((x) => `<div>${x}</div>`).join('')}</div>`;
@@ -32,7 +32,7 @@
      LAB 4 · BCH and Reed–Solomon
      ===================================================================== */
   D.deep[4] = {
-    intro: `This walks through your lab 4 notes (P1, P2, P3) line by line and says <b>why</b> each line is there. Section 1 covers the two ideas the notes take for granted: arithmetic where 1 + 1 = 0, and the Galois field table. Read it first, or nothing after it will feel natural.`,
+    intro: `This walks through the lab 4 notes (P1, P2, P3) line by line and says <b>why</b> each line is there. Section 1 covers the two ideas the notes take for granted: arithmetic where 1 + 1 = 0, and the Galois field table. Read it first, or nothing after it will feel natural.`,
     sections: [
       { h: 'Before P1: arithmetic where 1 + 1 = 0', body: `
         ${step(1, 'Bits are written as polynomials', `
@@ -44,7 +44,7 @@
           ${calc('0 + 0 = 0 &nbsp;&nbsp; 0 + 1 = 1 &nbsp;&nbsp; 1 + 0 = 1 &nbsp;&nbsp; <b>1 + 1 = 0</b>')}
           <p>So the number you add to 1 to get 0 is 1 itself. In other words <b>−1 = +1</b>. A minus sign and a plus sign mean exactly the same thing, and so</p>
           <div class="formula"><b>subtracting = adding = XOR</b>, and any term written twice disappears: x⁹ + x⁹ = (1 + 1)x⁹ = 0</div>
-          <p>In ordinary long division you write the product under the dividend and subtract, so the signs of the lower line flip. Here, flipping a sign does nothing, so the lower line is simply <b>added</b>: terms that appear on both lines cancel (the crossed-out pairs in your notes), and terms that appear on only one line come down unchanged, with a plus.</p>
+          <p>In ordinary long division you write the product under the dividend and subtract, so the signs of the lower line flip. Here, flipping a sign does nothing, so the lower line is simply <b>added</b>: terms that appear on both lines cancel (the crossed-out pairs in the notes), and terms that appear on only one line come down unchanged, with a plus.</p>
           ${calc('ordinary algebra: (x³ + x) − (x³ + x²) = −x² + x', 'bits (mod 2): &nbsp;&nbsp;&nbsp;&nbsp;(x³ + x) + (x³ + x²) = x² + x')}
           ${why(`The coefficients live in GF(2) = {0, 1}, a number system with only two values. There is no −1 in it; the "negative" of 1 is 1. Everything in the BCH chapter happens in this kind of arithmetic.`)}`)}
         ${step(3, 'The same division with bits only (faster)', `
@@ -92,7 +92,7 @@
         ${step(5, 'Control properties', `
           ${calc('d = 2t + 1 = 5', 't ≥ k′/k → 2 ≥ 8/4 ✓')}
           <p>Minimum distance 5: any two codewords differ in at least 5 bits, so with ≤ 2 flipped bits the received word is still closest to the right one.</p>
-          ${why(`Each error the code corrects costs at most k control bits (one minimal polynomial of degree ≤ k per error), so k′ ≤ k·t. That is the inequality in the box in your notes.`)}`)}
+          ${why(`Each error the code corrects costs at most k control bits (one minimal polynomial of degree ≤ k per error), so k′ ≤ k·t. That is the inequality in the box in the notes.`)}`)}
       ` },
 
       { h: 'P1 · Encoding (systematic, algebraic method)', body: `
@@ -147,18 +147,18 @@
           ${calc(`S₁ = ${A(14)} + ${A(11)} + ${A(8)} + ${A(7)} + ${A(6)} + ${A(4)} + 1`, `&nbsp;&nbsp;&nbsp;&nbsp;= (1 + α³) + (α + α² + α³) + (1 + α²) + (1 + α + α³) + (α² + α³) + (1 + α) + 1`)}
           <p>Now count how many times each of 1, α, α², α³ appears. Even → cancels, odd → stays:</p>
           ${calc('1: 5 times → 1 &nbsp;&nbsp; α: 3 times → α &nbsp;&nbsp; α²: 3 times → α² &nbsp;&nbsp; α³: 4 times → 0', `S₁ = 1 + α + α² → table row (1110) → <b>S₁ = ${A(10)}</b>`)}
-          <p>The crossing-out in your notes is exactly this: pairs are removed two at a time.</p>`)}
+          <p>The crossing-out in the notes is exactly this: pairs are removed two at a time.</p>`)}
         ${step(5, 'S₃ = r(α³)', `
           <p>Replace x by α³: every exponent gets multiplied by 3, then reduced mod 15 (since α¹⁵ = 1, take the remainder of the division by 15):</p>
           ${calc(`3·14 = 42 = 2·15 + 12 → ${A(12)}`, `3·11 = 33 = 2·15 + 3 → ${A(3)}`, `3·8 = 24 = 15 + 9 → ${A(9)}`, `3·7 = 21 = 15 + 6 → ${A(6)}`, `3·6 = 18 = 15 + 3 → ${A(3)}`, `3·4 = 12 → ${A(12)}`, `3·0 = 0 → 1`)}
           ${calc(`S₃ = ${xo(A(12))} + ${xo(A(3))} + ${A(9)} + ${A(6)} + ${xo(A(3))} + ${xo(A(12))} + 1 = ${A(9)} + ${A(6)} + 1`, `&nbsp;&nbsp;&nbsp;&nbsp;= (α + α³) + (α² + α³) + 1 = 1 + α + α² = <b>${A(10)}</b>`)}
           <p>Identical powers cancel straight away (α¹² twice, α³ twice), before you even open the table.</p>`)}
         ${step(6, 'σ(x): the error locator', `
-          <p>σ(x) = 1 + σ₁x + σ₂x² is a polynomial whose roots point at the wrong bits. Its coefficients come from the syndromes with the Appendix 2 table (the small t/σ<sub>i</sub> table in your notes). For t = 2:</p>
+          <p>σ(x) = 1 + σ₁x + σ₂x² is a polynomial whose roots point at the wrong bits. Its coefficients come from the syndromes with the Appendix 2 table (the small t/σ<sub>i</sub> table in the notes). For t = 2:</p>
           ${calc(`σ₁ = S₁ = ${A(10)}`, `σ₂ = (S₃ + S₁³) / S₁`)}
           <p>Do the pieces separately:</p>
           ${calc(`S₁³ = (${A(10)})³ = ${A(30)} = ${A(15)}·${A(15)} = 1`, `S₃ + S₁³ = ${A(10)} + 1 = (1 + α + α²) + 1 = α + α² = ${A(5)}`, `σ₂ = ${A(5)} / ${A(10)} = ${A(-5)} = ${A(10)}`)}
-          <p>Your notes split the fraction instead: (α¹⁰ + 1)/α¹⁰ = 1 + 1/α¹⁰ = 1 + α⁵ (since 1/α¹⁰ = α¹⁵/α¹⁰ = α⁵) = 1 + α + α² = α¹⁰. Same answer, either way.</p>
+          <p>The notes split the fraction instead: (α¹⁰ + 1)/α¹⁰ = 1 + 1/α¹⁰ = 1 + α⁵ (since 1/α¹⁰ = α¹⁵/α¹⁰ = α⁵) = 1 + α + α² = α¹⁰. Same answer, either way.</p>
           ${calc(`<b>σ₁ = σ₂ = ${A(10)}</b>`)}`)}
         ${step(7, 'Chien search: which positions?', `
           <p>Try every j = 1 … 15 in</p>
@@ -186,7 +186,7 @@
         ${step(2, 'Design', `
           ${calc('RS(n, m) = RS(7, 3) → n = 7 characters, m = 3 information characters', 'k′ = n − m = 4 control characters', 'n = 2<sup>k</sup> − 1 → 2<sup>k</sup> = 8 → k = 3 → GF(2³)', 't = k′/2 = 2, &nbsp; d = 2t + 1 = 5')}
           ${why(`For a wrong character you need to find two things: <b>where</b> it is and <b>by how much</b> it is wrong (it could be off by any of the 7 non-zero values, not just flipped). Two unknowns per error → two control characters per error → k′ = 2t. In BCH the value is always "flipped", so only the position is unknown.`)}
-          ${trap(`Your notes write "d = t + 1 = 2·2 + 1". The calculation is right; the formula is d = 2t + 1.`)}`)}
+          ${trap(`The notes write "d = t + 1 = 2·2 + 1". The calculation is right; the formula is d = 2t + 1.`)}`)}
         ${step(3, 'GF(2³) in two lines', `
           ${calc(`p(x) = x³ + x + 1 → ${A(3)} = α + 1, and ${A(7)} = 1 (exponents mod 7)`, `${A(4)} = ${A(2)} + α, &nbsp;${A(5)} = ${A(2)} + α + 1, &nbsp;${A(6)} = ${A(2)} + 1`)}`)}
         ${step(4, 'Why g(x) is a product of brackets', `
@@ -223,10 +223,10 @@
           ${calc(`v(x) = x⁶ + ${A(2)}x⁵ + ${A(4)}x⁴ + ${A(3)}x³ + αx² + ${A(5)}x + ${A(6)}`, `v = [1 &nbsp;${A(2)} &nbsp;${A(4)} | ${A(3)} &nbsp;α &nbsp;${A(5)} &nbsp;${A(6)}]`, `v = [1 3 5 | 4 2 6 7] &nbsp;&nbsp;(α<sup>j</sup> → j + 1)`, 'in bits: 001 100 110 | 011 010 111 101')}`)}
         ${step(5, 'Length of the encoded sequence', `
           ${calc('2 blocks · n = 2 · 7 = 14 characters = 14 · k = 14 · 3 = 42 bits')}
-          <p>The order of grouping in your notes: bits in groups of <b>k</b> → characters; characters in groups of <b>m</b> → blocks; each block → n characters.</p>`)}
+          <p>The order of grouping in the notes: bits in groups of <b>k</b> → characters; characters in groups of <b>m</b> → blocks; each block → n characters.</p>`)}
       `, ex: { title: 'Same exercise in the solver', fn: 'rsEnc', args: [{ k: 3, m: 3, p: 0, seq: '0011001101' }] } },
 
-      { h: 'Not in your notes: RS decoding', body: `
+      { h: 'Not in the notes: RS decoding', body: `
         <p>The lab 4 notes stop after RS encoding. RS decoding (lab guide L9) follows the same three stages as BCH, with two differences:</p>
         <ul>
           <li>You compute <b>all</b> 2t syndromes S₁ … S<sub>2t</sub>, not just the odd ones. S<sub>2j</sub> = S<sub>j</sub>² only holds for binary codes.</li>
@@ -239,7 +239,7 @@
      LAB 1 · Information representation codes
      ===================================================================== */
   D.deep[1] = {
-    intro: `Your lab 1 notes solve seven short exercises, one per code. Most of it is table lookup, so this walkthrough concentrates on the parts where you have to think: the Baudot shifts, the Gray XOR chain and the PCM formulas.`,
+    intro: `The lab 1 notes solve seven short exercises, one per code. Most of it is table lookup, so this walkthrough concentrates on the parts where you have to think: the Baudot shifts, the Gray XOR chain and the PCM formulas.`,
     sections: [
       { h: 'Exercise 1 · Morse: SOS', body: `
         ${calc('S = · · · &nbsp;&nbsp; O = – – – &nbsp;&nbsp; S = · · ·', '· · · &nbsp;(space)&nbsp; – – – &nbsp;(space)&nbsp; · · ·')}
@@ -254,7 +254,7 @@
           <ul>
             <li><b>Start with a shift.</b> The receiver does not know which subset it is in yet, so the first code is always LS or NS.</li>
             <li>S, O, S are all letters: no shift between them. A shift is sent only when the subset <b>changes</b>.</li>
-            <li>Before "123" we need the figures: NS. In your notes the space counts as part of the upper subset, so NS goes <b>before</b> the space, not after it.</li>
+            <li>Before "123" we need the figures: NS. In the notes the space counts as part of the upper subset, so NS goes <b>before</b> the space, not after it.</li>
           </ul>`)}
         ${trap(`10100 means S only because LS was sent before it. After NS, the same 10100 would be read as a figure. That is why a missing shift garbles everything after it.`)}
       `, widget: 'baudot', ex: { title: 'All the codes for "SOS 123" in the solver', fn: 'codes', args: ['SOS 123'] } },
@@ -280,7 +280,7 @@
           ${calc('g₇ = b₇ = 1', 'g₆ = b₇ ⊕ b₆ = 1 ⊕ 1 = 0', 'g₅ = b₆ ⊕ b₅ = 1 ⊕ 0 = 1', 'g₄ = b₅ ⊕ b₄ = 0 ⊕ 1 = 1', 'g₃ = b₄ ⊕ b₃ = 1 ⊕ 0 = 1', 'g₂ = b₃ ⊕ b₂ = 0 ⊕ 0 = 0', 'g₁ = b₂ ⊕ b₁ = 0 ⊕ 1 = 1', 'g₀ = b₁ ⊕ b₀ = 1 ⊕ 1 = 0', '→ Gray = 10111010')}
           ${why(`A Gray bit is 1 exactly where the binary number "changes" between two neighbouring bits. XOR is the operation that says "are these two different?".`)}`)}
         ${step(3, 'Gray → binary: 100110', `
-          <p>Copy the MSB, then XOR each Gray bit with the <b>binary bit you just found</b> (the orange arrow in your notes):</p>
+          <p>Copy the MSB, then XOR each Gray bit with the <b>binary bit you just found</b> (the orange arrow in the notes):</p>
           ${calc('b₅ = g₅ = 1', 'b₄ = g₄ ⊕ b₅ = 0 ⊕ 1 = 1', 'b₃ = g₃ ⊕ b₄ = 0 ⊕ 1 = 1', 'b₂ = g₂ ⊕ b₃ = 1 ⊕ 1 = 0', 'b₁ = g₁ ⊕ b₂ = 1 ⊕ 0 = 1', 'b₀ = g₀ ⊕ b₁ = 0 ⊕ 1 = 1', '→ binary = 111011')}
           ${trap(`Going back, XOR-ing two neighbouring Gray bits (the forward rule) gives a wrong answer. The chain must use the result of the previous line.`)}`)}
       `, ex: { title: '11010011 → Gray in the solver', fn: 'gray', args: ['11010011', 'to'] } },
@@ -294,7 +294,7 @@
           ${why(`Nyquist: to rebuild a signal whose highest frequency is f you need at least two samples per period of f.`)}`)}
         ${step(3, 'Quantization step Δ', `
           ${calc('bipolar signal [−X, X], X = 10 V → the full range is 2X = 20 V', 'Δ = 2X / q = 20 / 128 = 0.15625 V')}
-          ${trap(`Your notes write 10/128 in the middle step, but the result 0.15625 is 20/128, which is the correct one. For a unipolar signal [0, X] it would be X/q.`)}`)}
+          ${why(`For a unipolar signal [0, X] the step would be X/q instead.`)}`)}
         ${step(4, 'Bit rate and bandwidth', `
           ${calc('Ḋ<sub>PCM</sub> = f<sub>s</sub> · n = 20 kHz · 7 = 140 kbit/s', 'Ḋ<sub>PCM</sub> = Ṁ · ld m, binary (m = 2) → ld 2 = 1 → Ḋ<sub>PCM</sub> = Ṁ', 'Ṁ = 2B → B = 140 / 2 = 70 kHz')}
           <p>Ṁ is the <b>modulation rate</b> (symbols per second) and ld m the bits each symbol carries. With binary symbols each one carries exactly one bit, so the two rates are equal.</p>
@@ -307,7 +307,7 @@
      LAB 2 · Compression codes
      ===================================================================== */
   D.deep[2] = {
-    intro: `Your lab 2 notes do one long exercise, MISSISSIPPI, parts a) to e), and then the same steps on BANANA, ABRACADABRA and (at the top of the lab 4 notes) ENGINEERING. This walkthrough follows MISSISSIPPI part by part and explains the tables, which are the part that is easy to copy without understanding.`,
+    intro: `The lab 2 notes do one long exercise, MISSISSIPPI, parts a) to e), and then the same steps on BANANA, ABRACADABRA and (at the top of the lab 4 notes) ENGINEERING. This walkthrough follows MISSISSIPPI part by part and explains the tables, which are the part that is easy to copy without understanding.`,
     sections: [
       { h: 'The source matrix', body: `
         ${calc('MISSISSIPPI: N = 11 characters', 'M: 1 time, I: 4 times, S: 4 times, P: 2 times', 'S: ( M &nbsp;&nbsp; I &nbsp;&nbsp; S &nbsp;&nbsp; P ; 1/11 &nbsp;4/11 &nbsp;4/11 &nbsp;2/11 ) → M = 4 messages')}
@@ -342,7 +342,7 @@
         ${step(2, 'Hand out the bits (right to left)', `
           <p>In the last column the upper entry gets 0 and the lower gets 1. Then walk back: when an entry was made by merging two, the two parts inherit its code and add 0 (upper) and 1 (lower).</p>
           ${calc('R₂: 7/11 → 0, &nbsp;I → 1', 'R₁: 7/11 came from S and P+M → S = 0<b>0</b>, P+M = 0<b>1</b>', 'S: P+M came from P and M → P = 01<b>0</b>, M = 01<b>1</b>', 'I = 1, &nbsp;S = 00, &nbsp;P = 010, &nbsp;M = 011')}
-          <p>These are the purple arrows in your notes.</p>
+          <p>These are the purple arrows in the notes.</p>
           ${why(`The two least likely symbols end up with the longest codewords, and they differ only in the last bit. Huffman proved this greedy merge gives the smallest possible average length for a symbol-by-symbol prefix code.`)}`)}
         ${step(3, 'Encode and count zeros/ones', `
           ${calc('011 1 00 00 1 00 00 1 010 010 1 → 21 bits')}
@@ -371,18 +371,18 @@
       { h: 'd) The lossless compression relation', body: `
         ${calc('H(S) = l̄ · H(X)', 'H(X) = −[13/21 ld(13/21) + 8/21 ld(8/21)] ≈ 0.96 bits', 'l̄ · H(X) = 1.9 · 0.96 ≈ 1.82 ≈ H(S) ✓')}
         <p>Read it as: (bits per letter) × (information per bit) = (information per letter). If both sides match, no information was lost by the encoding.</p>
-        ${trap(`Your notes write 1.9 · 0.6 on that line; the value is 0.96. Small differences in the last digit are just rounding.`)}` },
+        ${why(`Small differences in the last digit are just rounding.`)}` },
 
       { h: 'e) Amount of information', body: `
         ${calc('i(S) = −ld p(S) = −ld(4/11) ≈ 1.46 bits', 'I = N · H(S) = 11 · 1.82 ≈ 20 bits')}
         ${why(`The rarer a symbol, the more it tells you when it shows up: M (1/11) carries ld 11 ≈ 3.46 bits. The whole word holds about 20 bits of information, and Huffman spent 21 bits on it: that 1-bit gap is the roughly 4% the code wastes.`)}` },
 
-      { h: 'The other words in your notes', body: `
+      { h: 'The other words in the notes', body: `
         ${step(1, 'BANANA', `
           ${calc('A 3/6, N 2/6, B 1/6 → A = 0, N = 10, B = 11 (both methods) → 9 bits', 'l̄ = 9/6 = 1.5, H(S) ≈ 1.46, η ≈ 97%')}`)}
         ${step(2, 'ABRACADABRA (Huffman)', `
           ${calc('A 5/11, B 2/11, R 2/11, C 1/11, D 1/11', 'R₁: C + D = 2/11 → goes <b>below</b> the other two 2/11', 'R₂: R + (C+D) = 4/11 &nbsp;&nbsp; R₃: 4/11 + B = 6/11 → 6/11, 5/11', 'A = 1, B = 01, R = 000, C = 0010, D = 0011')}
-          <p>When a merged entry ties with existing ones, your notes put it below them. Putting it above also gives a valid code with the same total length, but the codewords change, so follow the notes' rule to match the expected answer.</p>`)}
+          <p>When a merged entry ties with existing ones, the notes put it below them. Putting it above also gives a valid code with the same total length, but the codewords change, so follow the notes' rule to match the expected answer.</p>`)}
         ${step(3, 'ENGINEERING (top of the lab 4 notes)', `
           ${calc('E = 00, N = 01, G = 11, I = 100, R = 101 → 25 bits', 'l̄ = 25/11, &nbsp;5 symbols → 2<sup>l<sub>u</sub></sup> ≥ 5 → l<sub>u</sub> = 3')}`)}
       ` },
@@ -393,7 +393,7 @@
      LAB 3 · Hamming codes
      ===================================================================== */
   D.deep[3] = {
-    intro: `Your lab 3 notes do P1 (perfect code: design, encoding, distance, decoding two received words) and P2 (extended and shortened codes), then a short homework with the same steps. The key idea that makes everything else make sense: <b>the columns of H are the positions written in binary</b>, so the syndrome literally spells out the position of the error.`,
+    intro: `The lab 3 notes do P1 (perfect code: design, encoding, distance, decoding two received words) and P2 (extended and shortened codes), then a short homework with the same steps. The key idea that makes everything else make sense: <b>the columns of H are the positions written in binary</b>, so the syndrome literally spells out the position of the error.`,
     sections: [
       { h: 'P1 · Designing the code', body: `
         ${notes('1011010 is encoded with a Hamming perfect code with m = 4. Find the first codeword, the distance, the control properties, the length; decode r₁ = [0100011] and r₂ = [0101011].')}
@@ -480,7 +480,7 @@
      LAB 5 · Cyclic codes
      ===================================================================== */
   D.deep[5] = {
-    intro: `Your lab 5 notes encode one block, i = [1011] with C(7,4) and g(x) = x³ + x + 1, four different ways (P1), then decode r = [1101101] two ways (P2). All four encoders must give the same codeword, 1011000, which makes this lab good for checking yourself. If you have done lab 4, the algebraic method is the same as BCH encoding.`,
+    intro: `The lab 5 notes encode one block, i = [1011] with C(7,4) and g(x) = x³ + x + 1, four different ways (P1), then decode r = [1101101] two ways (P2). All four encoders must give the same codeword, 1011000, which makes this lab good for checking yourself. If you have done lab 4, the algebraic method is the same as BCH encoding.`,
     sections: [
       { h: 'Sizing C(7,4)', body: `
         ${calc('n = m + k, &nbsp;t = 1 → n = 2<sup>k</sup> − 1 → C(7,4), C(15,11), C(31,26) …', 'C(7,4): n = 7, m = 4 → k = 3', 'g(x) = primitive polynomial of degree k = 3 → x³ + x + 1 → g₃ = 1, g₂ = 0, g₁ = 1, g₀ = 1')}
@@ -506,7 +506,7 @@
             <tr><td>7</td><td>2</td><td>–</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr>
           </tbody></table></div>
           ${calc('v = [1011 | 000]')}
-          <p>In each row, use the C values of the <b>row above</b> (time t) to get the new row (t + 1). The diagonal arrows in your notes are the "move one cell right".</p>
+          <p>In each row, use the C values of the <b>row above</b> (time t) to get the new row (t + 1). The diagonal arrows in the notes are the "move one cell right".</p>
           ${trap(`During K = 2 a 0 is shifted into C₂, not the feedback. That is what leaves the register empty, ready for the next block.`)}`)}
       ` },
 

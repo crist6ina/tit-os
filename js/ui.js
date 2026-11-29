@@ -55,7 +55,7 @@
   };
 
   /* ---------- PDFs ---------- */
-  UI.docList = (docs) => `<ul class="doclist">${docs.map((d) => `<li><button class="docbtn" data-doc="${d.file}"><span class="docic">${d.kind === 'notes' ? '✍️' : '📘'}</span><span><b>${esc(d.title)}</b><small>${d.kind === 'notes' ? 'your handwritten notes' : 'lab guide'} · ${d.pages} pages</small></span></button><a class="mini-a" href="${d.file}" target="_blank" rel="noopener" title="Open in a new tab">↗</a></li>`).join('')}</ul>`;
+  UI.docList = (docs) => `<ul class="doclist">${docs.map((d) => `<li><button class="docbtn" data-doc="${d.file}"><span class="docic">${d.kind === 'notes' ? '✍️' : '📘'}</span><span><b>${esc(d.title)}</b><small>${d.kind === 'notes' ? 'handwritten notes' : 'lab guide'} · ${d.pages} pages</small></span></button><a class="mini-a" href="${d.file}" target="_blank" rel="noopener" title="Open in a new tab">↗</a></li>`).join('')}</ul>`;
   UI.pdfViewer = (el, docs, start) => {
     el.innerHTML = `<div class="pdfwrap"><aside class="pdfside">${UI.docList(docs)}</aside><div class="pdfmain"><div class="pdfbar"><b class="pdft"></b><a class="aqua small ghost pdfopen" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe class="pdfframe" title="PDF viewer"></iframe></div></div>`;
     const show = (file) => {

@@ -69,7 +69,7 @@
     { id: 'cyclic', file: 'CYCLIC.EXE', name: 'Lab 5 · Cyclic', icon: '🔁', lab: 5, img: 'fiber',
       blurb: 'LFSR encoder and decoder, h(x), H matrix.' },
     { id: 'library', file: 'LIBRARY', name: 'PDF library', icon: '📚', lab: null,
-      blurb: 'Your handwritten lab notes and the lab guides, readable in the browser.' },
+      blurb: 'Handwritten lab notes and the lab guides, readable in the browser.' },
     { id: 'drill', file: 'DRILL.EXE', name: 'Practice', icon: '🎯', lab: null,
       blurb: 'Random exam-style questions from every lab.' },
     { id: 'formulas', file: 'FORMULAS.TXT', name: 'Formulas', icon: '📝', lab: null,
@@ -246,7 +246,7 @@
   const copy = {
     welcomeTitle: 'Welcome to TIT/OS',
     welcome: 'Labs 1–5 of Theory of Information Transmission, as a desktop. Each lab app is one chapter with four tabs:',
-    welcomeTabs: [['🔍 In depth', 'your handwritten notes walked through step by step, with the reason behind every line'], ['⚡ Quick revision', 'the theory and formulas in order, with the worked examples, for revising'], ['🧮 Solver', 'type your own numbers and get the full working'], ['🎯 Practice', 'random exam-style questions, checked for you'], ['📄 PDFs', 'your handwritten notes and the lab guides for that lab']],
+    welcomeTabs: [['🔍 In depth', 'the handwritten notes walked through step by step, with the reason behind every line'], ['⚡ Quick revision', 'the theory and formulas in order, with the worked examples, for revising'], ['🧮 Solver', 'type your own numbers and get the full working'], ['🎯 Practice', 'random exam-style questions, checked for you'], ['📄 PDFs', 'the handwritten notes and the lab guides for that lab']],
     welcomeOrder: 'Suggested order: learn a lab in In depth, revise it in Quick revision, check yourself in Practice, use the Solver when an answer does not match. LIBRARY has every PDF in one place.',
     welcomeTip: 'Progress is saved in this browser. Start menu → Backup to move it somewhere else.',
     practiceEmpty: 'No attempts yet. Pick a lab and try a few.',
