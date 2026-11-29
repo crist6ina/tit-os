@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TIT/OS · Theory of Information Transmission</title>
+  <meta name="description" content="A study desktop for Theory of Information Transmission: representation codes, Huffman, Hamming, BCH, Reed–Solomon and cyclic codes, with solvers and practice.">
+  <meta name="theme-color" content="#22a6ee">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.35' stop-color='%237fd6ff'/%3E%3Cstop offset='1' stop-color='%230a6fbf'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='29' fill='url(%23g)' stroke='white' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="wall" aria-hidden="true"></div>
+  <div id="hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8f06a"/><stop offset=".5" stop-color="#6fd23e"/><stop offset=".51" stop-color="#4dbb2f"/><stop offset="1" stop-color="#2f9628"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4fa8e"/><stop offset=".5" stop-color="#8fe04b"/><stop offset=".51" stop-color="#6ccc3a"/><stop offset="1" stop-color="#3caa36"/></linearGradient>
+      </defs>
+      <path d="M0 120 C 220 40, 420 60, 640 110 S 1100 170, 1440 70 L1440 220 L0 220Z" fill="url(#h1)" opacity=".9"/>
+      <path d="M0 170 C 260 110, 520 120, 760 160 S 1200 210, 1440 140 L1440 220 L0 220Z" fill="url(#h2)"/>
+      <path d="M0 170 C 260 110, 520 120, 760 160 S 1200 210, 1440 140" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3"/>
+    </svg>
+  </div>
+  <div id="bubbles" aria-hidden="true"></div>
+
+  <main id="desktop">
+    <nav id="icons" aria-label="Desktop"></nav>
+    <aside id="gadgets" aria-label="Gadgets"></aside>
+    <div id="windows"></div>
+  </main>
+
+  <div id="startmenu" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <footer id="taskbar">
+    <button id="orb" aria-label="Start" aria-expanded="false" title="Start"><span>✦</span></button>
+    <div id="tasks"></div>
+    <div id="tray"><span class="tray-ic" title="Channel: clear">📶</span><span id="clock"></span></div>
+  </footer>
+  <input type="file" id="importer" accept="application/json,.json" hidden>
+
+  <script src="js/data.js"></script>
+  <script src="js/guides.js"></script>
+  <script src="js/lib.js"></script>
+  <script src="js/os.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/apps.js"></script>
+  <script>TIT.boot();</script>
+</body>
+</html>
