@@ -246,8 +246,8 @@
   const copy = {
     welcomeTitle: 'Welcome to TIT/OS',
     welcome: 'Labs 1–5 of Theory of Information Transmission, as a desktop. Each lab app is one chapter with four tabs:',
-    welcomeTabs: [['📖 Study guide', 'the theory in order, with the worked examples from your notes and the lab guides'], ['🧮 Solver', 'type your own numbers and get the full working'], ['🎯 Practice', 'random exam-style questions, checked for you'], ['📄 PDFs', 'your handwritten notes and the lab guides for that lab']],
-    welcomeOrder: 'Suggested order: read the study guide, check yourself in Practice, use the Solver when an answer does not match. LIBRARY has every PDF in one place.',
+    welcomeTabs: [['🔍 In depth', 'your handwritten notes walked through step by step, with the reason behind every line'], ['⚡ Quick revision', 'the theory and formulas in order, with the worked examples, for revising'], ['🧮 Solver', 'type your own numbers and get the full working'], ['🎯 Practice', 'random exam-style questions, checked for you'], ['📄 PDFs', 'your handwritten notes and the lab guides for that lab']],
+    welcomeOrder: 'Suggested order: learn a lab in In depth, revise it in Quick revision, check yourself in Practice, use the Solver when an answer does not match. LIBRARY has every PDF in one place.',
     welcomeTip: 'Progress is saved in this browser. Start menu → Backup to move it somewhere else.',
     practiceEmpty: 'No attempts yet. Pick a lab and try a few.',
     allDone: 'Solid. Next one is already loaded.',

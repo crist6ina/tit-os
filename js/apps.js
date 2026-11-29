@@ -218,7 +218,14 @@
     const docs = D.docs.filter((d) => d.lab === lab);
     let viewer = null, tabs = null;
     tabs = UI.tabs(body.querySelector('.tabhost'), [
-      { id: 'study', label: '📖 Study guide', build: (p) => {
+      { id: 'deep', label: '🔍 In depth', build: (p) => {
+        p.innerHTML = UI.deep(lab);
+        p.addEventListener('click', (e) => {
+          const g = e.target.closest('[data-goto]');
+          if (g) { e.preventDefault(); const t = p.querySelector('#' + g.dataset.goto); if (t) body.scrollTo({ top: t.offsetTop - 64, behavior: 'smooth' }); }
+        });
+      } },
+      { id: 'study', label: '⚡ Quick revision', build: (p) => {
         p.innerHTML = UI.guide(lab);
         p.addEventListener('click', (e) => {
           const g = e.target.closest('[data-goto]');
@@ -230,7 +237,7 @@
       { id: 'solver', label: '🧮 Solver', build: (p) => { p.insertAdjacentHTML('beforeend', `<p class="small-p solver-hint">${D.solverHints[lab]}</p>`); const box = document.createElement('div'); p.appendChild(box); buildSolver(box); } },
       { id: 'practice', label: '🎯 Practice', build: (p) => practice(p, { lab, fixed: true, noFocus: true }) },
       { id: 'pdfs', label: `📄 PDFs (${docs.length})`, build: (p) => { viewer = UI.pdfViewer(p, docs); } },
-    ], (opts && opts.tab) || 'study');
+    ], (opts && opts.tab) || 'deep');
     return tabs;
   }
   const live = (form, out, render) => {

@@ -85,6 +85,17 @@
       <section class="gsec" id="g${lab}-pdf"><h3><span class="gnum">${G.sections.length + 2}</span>PDFs for this lab</h3><p>Open them here in the <b>PDFs</b> tab, or in a new tab with ↗.</p>${UI.docList(docs)}</section>
     </div>`;
   };
+  UI.deep = (lab) => {
+    const G = D.deep && D.deep[lab];
+    if (!G) return `<div class="guide"><p class="g-intro">The in-depth walkthrough for this lab is not written yet. Use Quick revision for now.</p></div>`;
+    const run = (ex) => { try { return R[ex.fn](...ex.args); } catch (e) { return UI.note('Could not render this example.', 'warn'); } };
+    const toc = G.sections.map((s, i) => `<a href="#" data-goto="d${lab}-${i}">${i + 1}. ${s.h}</a>`).join('');
+    return `<div class="guide deep">
+      <p class="g-intro">${G.intro}</p>
+      <nav class="toc glass"><b>Walkthrough</b>${toc}</nav>
+      ${G.sections.map((s, i) => `<section class="gsec" id="d${lab}-${i}"><h3><span class="gnum">${i + 1}</span>${s.h}</h3>${s.body}${s.widget ? `<details class="worked ref"><summary>📋 Reference table</summary><div class="worked-b">${UI.widgets[s.widget]()}</div></details>` : ''}${s.ex ? `<details class="worked"><summary>✏️ ${s.ex.title}</summary><div class="worked-b">${run(s.ex)}</div></details>` : ''}</section>`).join('')}
+    </div>`;
+  };
   UI.step = (n, title, html) => `<section class="step"><div class="step-h"><span class="step-n">${n}</span><span>${title}</span></div><div class="step-b">${html}</div></section>`;
   UI.kv = (pairs) => `<dl class="kv">${pairs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   UI.note = (html, tone = '') => `<div class="note ${tone}">${html}</div>`;

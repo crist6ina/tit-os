@@ -532,3 +532,28 @@ details.more summary { cursor: pointer; font-weight: 700; color: var(--aqua-deep
   .wtabs li { grid-template-columns: 1fr; gap: 0; }
   .gsec { padding: 12px 12px 10px; }
 }
+
+/* ---------- In depth tab ---------- */
+.deep .dstep { margin: 12px 0; padding-left: 14px; border-left: 3px solid rgba(34,166,238,.35); }
+.dstep-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 15.5px; color: var(--navy); }
+.dsn { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--mono); color: var(--aqua-deep); background: #e6f5ff; border: 1.5px solid rgba(34,166,238,.5); margin-left: -26px; }
+.dstep-b > p:first-child { margin-top: 2px; }
+.calc { font: 14px/1.85 var(--mono); padding: 8px 12px; margin: 8px 0; border-radius: 10px; background: rgba(255,255,255,.9); border: 1px solid rgba(10,111,191,.18); overflow-x: auto; white-space: nowrap; }
+.calc.pre { white-space: pre; line-height: 1.5; }
+.calc sup { font-size: .72em; }
+s.xo { text-decoration: line-through; text-decoration-color: #e0453a; text-decoration-thickness: 2px; color: #8a99a8; }
+.inotes, .why, .trap { position: relative; margin: 10px 0; padding: 22px 12px 8px; border-radius: 12px; line-height: 1.6; }
+.inotes .tag, .why .tag, .trap .tag { position: absolute; top: 4px; left: 12px; font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.inotes { background: repeating-linear-gradient(180deg, #fffdf6 0 23px, #e9eef8 23px 24px); border: 1.5px solid #e2d8b8; font-style: italic; }
+.inotes .tag { color: #9a7a1f; font-style: normal; }
+.why { background: linear-gradient(180deg, #fff9e6, #fff3cf); border: 1.5px solid rgba(245,166,35,.45); }
+.why .tag { color: #b2700b; }
+.trap { background: linear-gradient(180deg, #fff1ef, #ffe6e2); border: 1.5px solid rgba(224,69,58,.35); }
+.trap .tag { color: #b8342a; }
+.worked.ref { border-color: rgba(34,166,238,.4); background: rgba(236,248,255,.6); }
+.worked.ref > summary { color: var(--aqua-deep); }
+@media (max-width: 760px) { .calc { font-size: 13px; } .deep .dstep { padding-left: 10px; } .dsn { margin-left: -20px; } }
+.ptab { border-collapse: collapse; }
+.ptab td { padding: 0 3px; text-align: center; }
+.ptab td.pp, .ptab td.pl { color: #6b7f93; padding: 0 4px; }
+.ptab tr:last-child td { border-top: 1.5px solid rgba(10,58,92,.45); }
