@@ -147,7 +147,10 @@
           ${calc(`S₁ = ${A(14)} + ${A(11)} + ${A(8)} + ${A(7)} + ${A(6)} + ${A(4)} + 1`, `&nbsp;&nbsp;&nbsp;&nbsp;= (1 + α³) + (α + α² + α³) + (1 + α²) + (1 + α + α³) + (α² + α³) + (1 + α) + 1`)}
           <p>Now count how many times each of 1, α, α², α³ appears. Even → cancels, odd → stays:</p>
           ${calc('1: 5 times → 1 &nbsp;&nbsp; α: 3 times → α &nbsp;&nbsp; α²: 3 times → α² &nbsp;&nbsp; α³: 4 times → 0', `S₁ = 1 + α + α² → table row (1110) → <b>S₁ = ${A(10)}</b>`)}
-          <p>The crossing-out in the notes is exactly this: pairs are removed two at a time.</p>`)}
+          <p>The crossing-out in the notes is exactly this: pairs are removed two at a time.</p>
+          <p>The notes also show a faster way: take each power's 4-bit <b>matrix</b> column from the table and XOR them all:</p>
+          ${calc('1001 ⊕ 0111 ⊕ 1010 ⊕ 1101 ⊕ 0011 ⊕ 1100 ⊕ 1000 = 1110 = 1 + α + α² = α¹⁰')}
+          ${trap(`In the GF(2⁴) table the matrix column is written α⁰ α¹ α² α³, so the <b>leftmost</b> bit is the 1 term: 1 = (1000), α = (0100). That is the opposite of the MSB-first habit everywhere else. (The GF(2³) table used in P3 goes the other way: α² α¹ α⁰.)`)}`)}
         ${step(5, 'S₃ = r(α³)', `
           <p>Replace x by α³: every exponent gets multiplied by 3, then reduced mod 15 (since α¹⁵ = 1, take the remainder of the division by 15):</p>
           ${calc(`3·14 = 42 = 2·15 + 12 → ${A(12)}`, `3·11 = 33 = 2·15 + 3 → ${A(3)}`, `3·8 = 24 = 15 + 9 → ${A(9)}`, `3·7 = 21 = 15 + 6 → ${A(6)}`, `3·6 = 18 = 15 + 3 → ${A(3)}`, `3·4 = 12 → ${A(12)}`, `3·0 = 0 → 1`)}
@@ -158,7 +161,9 @@
           ${calc(`σ₁ = S₁ = ${A(10)}`, `σ₂ = (S₃ + S₁³) / S₁`)}
           <p>Do the pieces separately:</p>
           ${calc(`S₁³ = (${A(10)})³ = ${A(30)} = ${A(15)}·${A(15)} = 1`, `S₃ + S₁³ = ${A(10)} + 1 = (1 + α + α²) + 1 = α + α² = ${A(5)}`, `σ₂ = ${A(5)} / ${A(10)} = ${A(-5)} = ${A(10)}`)}
-          <p>The notes split the fraction instead: (α¹⁰ + 1)/α¹⁰ = 1 + 1/α¹⁰ = 1 + α⁵ (since 1/α¹⁰ = α¹⁵/α¹⁰ = α⁵) = 1 + α + α² = α¹⁰. Same answer, either way.</p>
+          <p>The notes get rid of the fraction instead: multiply the top and the bottom by α⁵, because α¹⁰·α⁵ = α¹⁵ = 1:</p>
+          ${calc(`(${A(10)} + 1)/${A(10)} = (${A(15)} + ${A(5)})/${A(15)} = (1 + ${A(5)})/1 = 1 + α + α² = ${A(10)}`)}
+          <p>Same answer either way. The trick to remember: to divide by α<sup>a</sup>, multiply by α<sup>15−a</sup>.</p>
           ${calc(`<b>σ₁ = σ₂ = ${A(10)}</b>`)}`)}
         ${step(7, 'Chien search: which positions?', `
           <p>Try every j = 1 … 15 in</p>
@@ -186,7 +191,7 @@
         ${step(2, 'Design', `
           ${calc('RS(n, m) = RS(7, 3) → n = 7 characters, m = 3 information characters', 'k′ = n − m = 4 control characters', 'n = 2<sup>k</sup> − 1 → 2<sup>k</sup> = 8 → k = 3 → GF(2³)', 't = k′/2 = 2, &nbsp; d = 2t + 1 = 5')}
           ${why(`For a wrong character you need to find two things: <b>where</b> it is and <b>by how much</b> it is wrong (it could be off by any of the 7 non-zero values, not just flipped). Two unknowns per error → two control characters per error → k′ = 2t. In BCH the value is always "flipped", so only the position is unknown.`)}
-          ${trap(`The notes write "d = t + 1 = 2·2 + 1". The calculation is right; the formula is d = 2t + 1.`)}`)}
+          `)}
         ${step(3, 'GF(2³) in two lines', `
           ${calc(`p(x) = x³ + x + 1 → ${A(3)} = α + 1, and ${A(7)} = 1 (exponents mod 7)`, `${A(4)} = ${A(2)} + α, &nbsp;${A(5)} = ${A(2)} + α + 1, &nbsp;${A(6)} = ${A(2)} + 1`)}`)}
         ${step(4, 'Why g(x) is a product of brackets', `
@@ -307,7 +312,7 @@
      LAB 2 · Compression codes
      ===================================================================== */
   D.deep[2] = {
-    intro: `The lab 2 notes do one long exercise, MISSISSIPPI, parts a) to e), and then the same steps on BANANA, ABRACADABRA and (at the top of the lab 4 notes) ENGINEERING. This walkthrough follows MISSISSIPPI part by part and explains the tables, which are the part that is easy to copy without understanding.`,
+    intro: `The lab 2 notes do one long exercise, MISSISSIPPI, parts a) to e), and then the same steps on BANANA and ABRACADABRA. This walkthrough follows MISSISSIPPI part by part and explains the tables, which are the part that is easy to copy without understanding.`,
     sections: [
       { h: 'The source matrix', body: `
         ${calc('MISSISSIPPI: N = 11 characters', 'M: 1 time, I: 4 times, S: 4 times, P: 2 times', 'S: ( M &nbsp;&nbsp; I &nbsp;&nbsp; S &nbsp;&nbsp; P ; 1/11 &nbsp;4/11 &nbsp;4/11 &nbsp;2/11 ) → M = 4 messages')}
@@ -383,7 +388,7 @@
         ${step(2, 'ABRACADABRA (Huffman)', `
           ${calc('A 5/11, B 2/11, R 2/11, C 1/11, D 1/11', 'R₁: C + D = 2/11 → goes <b>below</b> the other two 2/11', 'R₂: R + (C+D) = 4/11 &nbsp;&nbsp; R₃: 4/11 + B = 6/11 → 6/11, 5/11', 'A = 1, B = 01, R = 000, C = 0010, D = 0011')}
           <p>When a merged entry ties with existing ones, the notes put it below them. Putting it above also gives a valid code with the same total length, but the codewords change, so follow the notes' rule to match the expected answer.</p>`)}
-        ${step(3, 'ENGINEERING (top of the lab 4 notes)', `
+        ${step(3, 'Extra practice: ENGINEERING (not in the notes)', `
           ${calc('E = 00, N = 01, G = 11, I = 100, R = 101 → 25 bits', 'l̄ = 25/11, &nbsp;5 symbols → 2<sup>l<sub>u</sub></sup> ≥ 5 → l<sub>u</sub> = 3')}`)}
       ` },
     ],

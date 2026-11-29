@@ -14,7 +14,7 @@
     { lab: 3, kind: 'notes', title: 'Lab 3 notes · Hamming codes', file: 'pdf/notes/lab3-notes.pdf', pages: 8 },
     { lab: 3, kind: 'notes', title: 'Homework 2 · Hamming (perfect, extended, shortened)', file: 'pdf/notes/homework2.pdf', pages: 5 },
     { lab: 3, kind: 'guide', title: 'L4–L5 · Hamming group codes', file: 'pdf/guides/L4-5-hamming.pdf', pages: 17 },
-    { lab: 4, kind: 'notes', title: 'Lab 4 notes · BCH and RS (starts with the end of lab 2)', file: 'pdf/notes/lab4-notes.pdf', pages: 7 },
+    { lab: 4, kind: 'notes', title: 'Lab 4 notes · BCH and RS codes', file: 'pdf/notes/lab4-notes.pdf', pages: 7 },
     { lab: 4, kind: 'guide', title: 'L6–L7 · BCH codes (encoding, decoding)', file: 'pdf/guides/L6-7-bch.pdf', pages: 11 },
     { lab: 4, kind: 'guide', title: 'L8–L9 · Reed–Solomon codes (encoding, decoding)', file: 'pdf/guides/L8-9-reed-solomon.pdf', pages: 14 },
     { lab: 4, kind: 'guide', title: 'Annex · BCH generator table, primitive polynomials, GF(2³), GF(2⁴)', file: 'pdf/guides/annex-gf-bch-tables.pdf', pages: 2 },
